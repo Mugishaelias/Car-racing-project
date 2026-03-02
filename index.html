@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VELOCITY — Highway Racing</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="game-canvas"></canvas>
+
+  <!-- UI OVERLAY -->
+  <div id="ui-overlay">
+    <!-- HUD -->
+    <div id="hud" class="hidden">
+      <div id="speed-container">
+        <div id="speed-value">0</div>
+        <div id="speed-label">KM/H</div>
+      </div>
+      <div id="score-container">
+        <div id="score-label">SCORE</div>
+        <div id="score-value">0</div>
+      </div>
+      <div id="highscore-container">
+        <div id="highscore-label">BEST</div>
+        <div id="highscore-value">0</div>
+      </div>
+      <div id="nitro-container">
+        <div id="nitro-label">NITRO</div>
+        <div id="nitro-bar-bg">
+          <div id="nitro-bar"></div>
+        </div>
+      </div>
+      <button id="pause-btn">⏸</button>
+    </div>
+
+    <!-- MENU SCREEN -->
+    <div id="menu-screen" class="screen">
+      <div class="screen-inner">
+        <div id="menu-logo">
+          <span class="logo-v">V</span><span class="logo-rest">ELOCITY</span>
+        </div>
+        <div id="menu-subtitle">HIGHWAY RACING</div>
+        <div id="menu-controls">
+          <div class="control-row"><span class="key">↑ / W</span><span>Accelerate</span></div>
+          <div class="control-row"><span class="key">↓ / S</span><span>Brake</span></div>
+          <div class="control-row"><span class="key">← / →</span><span>Steer</span></div>
+          <div class="control-row"><span class="key">SPACE</span><span>Nitro Boost</span></div>
+        </div>
+        <button id="start-btn" class="action-btn">START RACE</button>
+        <div id="menu-highscore">BEST: <span id="menu-highscore-value">0</span></div>
+      </div>
+    </div>
+
+    <!-- PAUSE SCREEN -->
+    <div id="pause-screen" class="screen hidden">
+      <div class="screen-inner">
+        <div class="screen-title">PAUSED</div>
+        <button id="resume-btn" class="action-btn">RESUME</button>
+        <button id="restart-from-pause-btn" class="action-btn secondary">RESTART</button>
+      </div>
+    </div>
+
+    <!-- GAME OVER SCREEN -->
+    <div id="gameover-screen" class="screen hidden">
+      <div class="screen-inner">
+        <div class="screen-title">CRASH!</div>
+        <div id="gameover-score-label">SCORE</div>
+        <div id="gameover-score">0</div>
+        <div id="gameover-best-label">BEST</div>
+        <div id="gameover-best">0</div>
+        <div id="gameover-new-record" class="hidden">🏆 NEW RECORD!</div>
+        <button id="restart-btn" class="action-btn">RACE AGAIN</button>
+        <button id="menu-btn" class="action-btn secondary">MENU</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN FLASH -->
+  <div id="screen-flash"></div>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.module.js"
+    }
+  }
+  </script>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
